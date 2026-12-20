@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibe-media-factory.local/schemas/storyboard.schema.json",
+  "title": "EpisodeStoryboard",
+  "description": "分镜剧本、情绪 Tag、实录指令与三端裁剪配置",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "title",
+    "track",
+    "hook_title_bilibili",
+    "hook_title_douyin",
+    "hook_title_xhs",
+    "tags",
+    "douyin_clip_beats",
+    "beats"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "episode_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "track": { "type": "string", "enum": ["A", "B", "C"] },
+    "hook_title_bilibili": { "type": "string", "minLength": 1 },
+    "hook_title_douyin": { "type": "string", "minLength": 1 },
+    "hook_title_xhs": { "type": "string", "minLength": 1 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "douyin_clip_beats": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "beat_id",
+          "title",
+          "track",
+          "emotion",
+          "spoken_script",
+          "xhs_card_headline",
+          "xhs_card_subline",
+          "visual_mode",
+          "cue_keywords"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "beat_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "track": { "type": "string", "enum": ["A", "B", "C"] },
+          "emotion": {
+            "type": "string",
+            "enum": ["explain", "shocked", "sarcastic", "coding", "summary"]
+          },
+          "spoken_script": { "type": "string", "minLength": 1 },
+          "xhs_card_headline": { "type": "string", "minLength": 1 },
+          "xhs_card_subline": { "type": "string", "minLength": 1 },
+          "visual_mode": {
+            "type": "string",
+            "enum": ["svg_gsap", "vhs_terminal", "openscreen_manual", "veo_hook"]
+          },
+          "cue_keywords": {
+            "type": "object",
+            "additionalProperties": { "type": "string", "minLength": 1 }
+          },
+          "recording_spec": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tape_file": { "type": "string" },
+              "output_mp4": { "type": "string" },
+              "stage_commands": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "clipboard_prompt": { "type": "string" },
+              "walkthrough_steps": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

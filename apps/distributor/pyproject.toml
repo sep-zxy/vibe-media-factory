@@ -1,0 +1,27 @@
+[project]
+name = "vibe-distributor"
+version = "0.1.0"
+description = "本地住宅 IP 防风控分发草稿器与 SQLite 三轨赛马数据分析看板"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "jsonschema>=4.23.0",
+    "typer>=0.12.5",
+    "httpx>=0.27.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.3",
+]
+
+[project.scripts]
+distributor = "distributor.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/distributor"]

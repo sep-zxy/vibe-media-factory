@@ -1,0 +1,25 @@
+{
+  "name": "@vibe-media-factory/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "ip:gen": "tsx scripts/gen-ip-avatars.ts",
+    "stage": "tsx scripts/gen-stage-ps1.ts",
+    "lint": "tsx scripts/lint-composition.ts",
+    "check:visuals": "tsx scripts/verify-visuals.ts",
+    "render:all": "tsx scripts/render-all.ts"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "hyperframes": "^0.10.52",
+    "sharp": "^0.33.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

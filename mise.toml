@@ -1,0 +1,74 @@
+[tools]
+python = "3.12"
+uv = "latest"
+vhs = "latest"
+
+[tasks."clean"]
+description = "清理仓库 .agent-tmp/ 临时产物"
+run = "powershell -NoProfile -Command \"if (Test-Path '.agent-tmp') { Get-ChildItem '.agent-tmp' -Force | Remove-Item -Recurse -Force }\""
+
+[tasks."radar:dry-run"]
+description = "真实拉取当日 Reddit + aihot 数据并在 .agent-tmp/daily_brief.md 输出 Top 5 候选选题"
+dir = "apps/radar"
+run = "uv run radar run --dry-run --out ../../.agent-tmp/daily_brief.md"
+
+[tasks."radar"]
+description = "运行完整热点信息差雷达并输出 JSON + Markdown 简报"
+dir = "apps/radar"
+run = "uv run radar run --out ../../.agent-tmp/daily_brief.md"
+
+[tasks."audio:align"]
+description = "对指定期数干声进行 FunASR 切废片、VAD 静音压缩与毫秒级词时间戳对齐 (usage: mise run audio:align -- --episode ep01-no-need-learn-git)"
+dir = "apps/audio-align"
+run = "uv run audio-align align"
+
+[tasks."ip:gen"]
+description = "调用本机 raw-pictures.ps1 生成 2D 极客 IP 6 张差分透明底 PNG"
+dir = "apps/studio"
+run = "pnpm run ip:gen"
+
+[tasks."stage"]
+description = "为人工 60s 补录生成一键搭台脚本 (usage: mise run stage -- --episode ep01-no-need-learn-git --beat beat_03)"
+dir = "apps/studio"
+run = "pnpm run stage"
+
+[tasks."studio:lint"]
+description = "对 HyperFrames composition 执行静态 lint 检查"
+dir = "apps/studio"
+run = "pnpm run lint"
+
+[tasks."studio:check"]
+description = "运行 hyperframes check 与关键帧 snapshot 视觉校验"
+dir = "apps/studio"
+run = "pnpm run check:visuals"
+
+[tasks."studio:render"]
+description = "一键导出 B站 16:9 MP4、抖音 9:16 MP4 与小红书 3:4 PNG 套图"
+dir = "apps/studio"
+run = "pnpm run render:all"
+
+[tasks."publish"]
+description = "本地住宅 IP 半自动分发（B站 biliup / 抖音与小红书存草稿）"
+dir = "apps/distributor"
+run = "uv run distributor publish"
+
+[tasks."analytics:report"]
+description = "运行 SQLite 三轨赛马数据分析并输出周报"
+dir = "apps/distributor"
+run = "uv run distributor analytics report"
+
+[tasks."test"]
+description = "运行所有子应用单元测试"
+run = """
+uv run --project apps/radar pytest -p no:cacheprovider --basetemp=.agent-tmp/pytest_radar apps/radar/tests
+uv run --project apps/audio-align pytest -p no:cacheprovider --basetemp=.agent-tmp/pytest_audio apps/audio-align/tests
+uv run --project apps/distributor pytest -p no:cacheprovider --basetemp=.agent-tmp/pytest_dist apps/distributor/tests
+pnpm --dir apps/studio run typecheck
+"""
+
+[tasks."check"]
+description = "综合门禁：检查临时目录清洁度 + 全量测试与类型检查"
+run = """
+powershell -NoProfile -Command "$items = @(Get-ChildItem '.agent-tmp' -Force -ErrorAction SilentlyContinue); if ($items.Count -gt 0) { Write-Error ('.agent-tmp is not empty: ' + ($items.Name -join ', ')); exit 1 }"
+mise run test
+"""

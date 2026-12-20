@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EP01 · AI 时代，你不用“学” Git（温暖手账科普版）</title>
+  <link rel="stylesheet" href="../../apps/studio/brand/ip-shell.css" />
+  <style>
+    .t-title { font-family: var(--font-sans); font-weight: 900; fill: #221d1a; }
+    .t-sub { font-family: var(--font-sans); font-weight: 700; fill: #6e6259; }
+    .t-mono { font-family: var(--font-mono); font-weight: 800; }
+    .vhs-caption-banner {
+      position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+      padding: 10px 26px; border-radius: 999px; background: #fffcf7;
+      border: 2px solid #ea580c; color: #221d1a; font-size: 24px; font-weight: 900;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); z-index: 12; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main-stage" data-start="0" data-duration="59.755" data-width="1920" data-height="1080" data-aspect="16x9">
+    <audio id="voice-track" class="clip" src="./aligned/clean_voice.wav" data-start="0" data-duration="59.755" data-track-index="0"></audio>
+
+    <header class="topbar">
+      <div class="brand-pill"><span class="brand-dot"></span><span>AI 搭子手账本 · EP01</span></div>
+      <div id="beat-badge" class="beat-badge">01/06 · 灾难救援：连改十版彻底改废</div>
+    </header>
+
+    <main class="stage-viewport">
+      <!-- 一镜到底物理时间线 SVG 舞台（温暖手账杂志科普风） -->
+      <svg id="main-svg" class="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="paper-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#44301c" flood-opacity="0.11" />
+          </filter>
+          <filter id="orb-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <!-- 顶部动态场景标题与奶油黄荧光笔高光（随时间轴平滑切换内容，不切割舞台） -->
+        <g id="stage-heading" transform="translate(640, 82)">
+          <rect id="hl-bar" x="-260" y="-12" width="520" height="24" rx="8" fill="#fef08a" opacity="0.92" />
+          <text id="heading-main" y="6" text-anchor="middle" class="t-title" font-size="44">AI 裸奔连改 10 版：灾难现场</text>
+          <text id="heading-sub" y="48" text-anchor="middle" class="t-sub" font-size="22">没有存档点 · 一次小 Bug 修复演变成全盘崩溃</text>
+        </g>
+
+        <!-- 统一物理摄影机层：所有主时间线、卡片、存档锚点、平行宇宙都在同一坐标系连贯演化 -->
+        <g id="camera-rig">
+          <!-- ========== 连续主时间线轨道 ========== -->
+          <g id="timeline-layer">
+            <path id="track-base" d="M 110 410 L 1170 410" fill="none" stroke="#e4d8c8" stroke-width="11" stroke-linecap="round" />
+            <path id="track-ok" d="M 110 410 L 1170 410" fill="none" stroke="#15803d" stroke-width="11" stroke-linecap="round" stroke-dasharray="1060" stroke-dashoffset="1060" />
+            <path id="track-crash" d="M 380 410 L 840 410" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round" stroke-dasharray="460" stroke-dashoffset="460" />
+
+            <!-- 平行宇宙分叉与无损合入贝塞尔曲线 -->
+            <path id="branch-path" d="M 450 410 C 540 410, 565 235, 660 235 L 895 235 C 985 235, 1005 410, 1085 410" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900" />
+            <!-- 一键时光倒流金色弧线 -->
+            <path id="rollback-path" d="M 840 448 Q 645 605 450 448" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520" />
+
+            <!-- 节点 1: v1 登录正常 -->
+            <g transform="translate(185, 410)"><g id="node-v1" opacity="0">
+              <circle r="24" fill="#fffcf7" stroke="#15803d" stroke-width="6" />
+              <circle r="9" fill="#15803d" />
+              <text y="56" text-anchor="middle" class="t-title" font-size="22">v1 原本能跑</text>
+            </g></g>
+
+            <!-- Beat 01: 4 张手账变更卡（在主线上方依次堆叠、标红、随后物理失重坠落） -->
+            <g id="crash-cards-layer">
+              <g transform="translate(300, 210)"><g class="c-card" id="cc-1" opacity="0" filter="url(#paper-shadow)">
+                <rect width="146" height="106" rx="16" fill="#ffffff" stroke="#e4d8c8" stroke-width="2" />
+                <text x="73" y="44" text-anchor="middle" class="t-mono" font-size="20" fill="#2563eb">AI 改 #2</text>
+                <text x="73" y="78" text-anchor="middle" class="t-sub" font-size="18">修一个小 Bug</text>
+              </g></g>
+              <g transform="translate(476, 210)"><g class="c-card" id="cc-2" opacity="0" filter="url(#paper-shadow)">
+                <rect width="146" height="106" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+                <text x="73" y="44" text-anchor="middle" class="t-mono" font-size="20" fill="#ea580c">AI 改 #5</text>
+                <text x="73" y="78" text-anchor="middle" class="t-sub" font-size="18">依赖开始报错</text>
+              </g></g>
+              <g transform="translate(652, 210)"><g class="c-card" id="cc-3" opacity="0" filter="url(#paper-shadow)">
+                <rect width="146" height="106" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5" />
+                <text x="73" y="44" text-anchor="middle" class="t-mono" font-size="20" fill="#dc2626">AI 改 #8</text>
+                <text x="73" y="78" text-anchor="middle" class="t-sub" font-size="18">核心逻辑被删</text>
+              </g></g>
+              <g transform="translate(828, 210)"><g class="c-card" id="cc-4" opacity="0" filter="url(#paper-shadow)">
+                <rect width="164" height="106" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="3" />
+                <text x="82" y="44" text-anchor="middle" class="t-mono" font-size="20" fill="#dc2626">AI 改 #10</text>
+                <text x="82" y="78" text-anchor="middle" class="t-title" font-size="20" fill="#dc2626">项目彻底改废!</text>
+              </g></g>
+            </g>
+
+            <!-- Beat 01 崩溃印章 -->
+            <g transform="translate(640, 540)"><g id="crash-stamp" opacity="0" filter="url(#paper-shadow)">
+              <rect x="-285" y="-38" width="570" height="76" rx="18" fill="#fee2e2" stroke="#dc2626" stroke-width="3" />
+              <text y="9" text-anchor="middle" class="t-title" font-size="26" fill="#dc2626">Ctrl+Z 早就失效 · 最初能跑的版本找不回来了!</text>
+            </g></g>
+
+            <!-- 节点 2: 森林绿 ★ 安全存档锚点 + 涟漪圈 -->
+            <g transform="translate(450, 410)"><g id="node-save" opacity="0">
+              <circle id="save-ripple" r="46" fill="#dcfce7" stroke="#15803d" stroke-width="3" opacity="0" />
+              <circle r="30" fill="#15803d" stroke="#fffcf7" stroke-width="6" />
+              <text y="8" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">★</text>
+              <rect x="-118" y="-102" width="236" height="52" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="2.5" filter="url(#paper-shadow)" />
+              <text y="-68" text-anchor="middle" class="t-title" font-size="23" fill="#15803d">绿色安全存档锚点</text>
+              <text y="62" text-anchor="middle" class="t-title" font-size="22" fill="#15803d">★ 安全存档点</text>
+            </g></g>
+
+            <!-- 节点 3: 改炸红色节点 -->
+            <g transform="translate(840, 410)"><g id="node-boom" opacity="0">
+              <circle id="boom-ripple" r="44" fill="#fee2e2" opacity="0" />
+              <circle r="26" fill="#dc2626" stroke="#fffcf7" stroke-width="5" />
+              <text y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">✕</text>
+              <text y="58" text-anchor="middle" class="t-title" font-size="21" fill="#dc2626">AI 改炸废版</text>
+            </g></g>
+
+            <!-- 1秒读档胶囊 -->
+            <g transform="translate(645, 560)"><g id="rollback-pill" opacity="0" filter="url(#paper-shadow)">
+              <rect x="-150" y="-28" width="300" height="56" rx="28" fill="#ea580c" />
+              <text y="8" text-anchor="middle" font-size="23" font-weight="900" fill="#ffffff">↺ 1 秒满血读档复活!</text>
+            </g></g>
+
+            <!-- Beat 04: 平行宇宙试验田胶囊 + 两个打勾验证节点 + 丝滑合入节点 -->
+            <g transform="translate(778, 235)"><g id="branch-pill" opacity="0" filter="url(#paper-shadow)">
+              <rect x="-136" y="-28" width="272" height="56" rx="28" fill="#2563eb" />
+              <text y="8" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">平行试验田试错</text>
+            </g></g>
+            <g transform="translate(640, 165)"><g id="check-1" opacity="0" filter="url(#paper-shadow)">
+              <rect x="-92" y="-22" width="184" height="44" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+              <text y="7" text-anchor="middle" class="t-title" font-size="19" fill="#1d4ed8">✓ 大胆重构试错</text>
+            </g></g>
+            <g transform="translate(916, 165)"><g id="check-2" opacity="0" filter="url(#paper-shadow)">
+              <rect x="-92" y="-22" width="184" height="44" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+              <text y="7" text-anchor="middle" class="t-title" font-size="19" fill="#15803d">✓ 实测跑通无误</text>
+            </g></g>
+            <g transform="translate(1085, 410)"><g id="node-merge" opacity="0">
+              <circle id="merge-ripple" r="46" fill="#dbeafe" stroke="#2563eb" stroke-width="3" opacity="0" />
+              <circle r="30" fill="#2563eb" stroke="#fffcf7" stroke-width="6" />
+              <text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">✓</text>
+              <text y="62" text-anchor="middle" class="t-title" font-size="22" fill="#2563eb">丝滑合入主线</text>
+            </g></g>
+            <g transform="translate(778, 535)"><g id="drop-pill" opacity="0" filter="url(#paper-shadow)">
+              <rect x="-200" y="-28" width="400" height="56" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5" />
+              <text y="8" text-anchor="middle" class="t-title" font-size="22" fill="#c2410c">实验翻车？直接删分支，主线零损伤!</text>
+            </g></g>
+          </g>
+
+          <!-- ========== Beat 02 后半段：手账对比浮层（告别死背命令 -> 游戏 SL 存档） ========== -->
+          <g id="myth-layer" opacity="0">
+            <g transform="translate(150, 195)" filter="url(#paper-shadow)">
+              <rect width="450" height="380" rx="24" fill="#ffffff" stroke="#dc2626" stroke-width="2.5" />
+              <rect x="24" y="24" width="180" height="40" rx="12" fill="#fee2e2" />
+              <text x="114" y="51" text-anchor="middle" class="t-title" font-size="20" fill="#dc2626">OLD WAY · 劝退</text>
+              <text x="40" y="130" class="t-mono" font-size="22" fill="#6e6259">git rebase -i HEAD~10</text>
+              <text x="40" y="185" class="t-mono" font-size="22" fill="#6e6259">git cherry-pick -x ...</text>
+              <text x="40" y="240" class="t-mono" font-size="22" fill="#6e6259">git reflog expire ...</text>
+              <path id="myth-cross" d="M 35 100 L 415 275" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-dasharray="430" stroke-dashoffset="430" />
+              <text x="225" y="336" text-anchor="middle" class="t-sub" font-size="22">AI 时代不用死背这些黑框咒语</text>
+            </g>
+            <g transform="translate(680, 195)" filter="url(#paper-shadow)">
+              <rect width="450" height="380" rx="24" fill="#fffcf7" stroke="#15803d" stroke-width="3" />
+              <rect x="24" y="24" width="210" height="40" rx="12" fill="#dcfce7" />
+              <text x="129" y="51" text-anchor="middle" class="t-title" font-size="20" fill="#15803d">AI ERA · 游戏 SL 机</text>
+              <rect x="65" y="128" width="320" height="46" rx="10" fill="#fef08a" />
+              <text x="225" y="162" text-anchor="middle" class="t-title" font-size="36">大白话喊 AI 存档</text>
+              <text x="225" y="236" text-anchor="middle" class="t-title" font-size="32" fill="#15803d">打存档点 · 一键读档</text>
+              <text x="225" y="336" text-anchor="middle" class="t-sub" font-size="22">脏活全交 AI 敲 · 你只负责做决策</text>
+            </g>
+          </g>
+
+          <!-- ========== Beat 05: 三张手账便利贴铁律卡 ========== -->
+          <g id="rules-layer" opacity="0">
+            <g transform="translate(110, 200)"><g id="rule-1" filter="url(#paper-shadow)">
+              <rect width="325" height="350" rx="24" fill="#ffffff" stroke="#ea580c" stroke-width="2.5" />
+              <rect x="112" y="-14" width="100" height="28" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+              <text x="162" y="88" text-anchor="middle" class="t-mono" font-size="48" fill="#ea580c">01</text>
+              <text x="162" y="168" text-anchor="middle" class="t-title" font-size="34">改动前先存档</text>
+              <text x="162" y="232" text-anchor="middle" class="t-sub" font-size="22">先锁安全绿点</text>
+              <text x="162" y="272" text-anchor="middle" class="t-sub" font-size="22">绝不裸奔改代码</text>
+            </g></g>
+            <g transform="translate(477, 200)"><g id="rule-2" filter="url(#paper-shadow)">
+              <rect width="325" height="350" rx="24" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+              <rect x="112" y="-14" width="100" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+              <text x="162" y="88" text-anchor="middle" class="t-mono" font-size="48" fill="#2563eb">02</text>
+              <text x="162" y="168" text-anchor="middle" class="t-title" font-size="34">大重构走分支</text>
+              <text x="162" y="232" text-anchor="middle" class="t-sub" font-size="22">开平行宇宙试错</text>
+              <text x="162" y="272" text-anchor="middle" class="t-sub" font-size="22">主线永远可运行</text>
+            </g></g>
+            <g transform="translate(844, 200)"><g id="rule-3" filter="url(#paper-shadow)">
+              <rect width="325" height="350" rx="24" fill="#ffffff" stroke="#15803d" stroke-width="2.5" />
+              <rect x="112" y="-14" width="100" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+              <text x="162" y="88" text-anchor="middle" class="t-mono" font-size="48" fill="#15803d">03</text>
+              <text x="162" y="168" text-anchor="middle" class="t-title" font-size="34">验收再合并</text>
+              <text x="162" y="232" text-anchor="middle" class="t-sub" font-size="22">跑通再丝滑合入</text>
+              <text x="162" y="272" text-anchor="middle" class="t-sub" font-size="22">命令行全交 AI 敲</text>
+            </g></g>
+          </g>
+
+          <!-- ========== Beat 06: 终极手账收藏总结卡 ========== -->
+          <g id="summary-layer" opacity="0" filter="url(#paper-shadow)">
+            <rect x="165" y="175" width="950" height="430" rx="30" fill="#ffffff" stroke="#ea580c" stroke-width="3" />
+            <rect x="330" y="255" width="620" height="44" rx="10" fill="#fef08a" opacity="0.85" />
+            <text id="sum-1" x="640" y="290" text-anchor="middle" class="t-title" font-size="44">① 不背命令 · 用大白话指挥 AI</text>
+            <text id="sum-2" x="640" y="378" text-anchor="middle" class="t-title" font-size="44" fill="#15803d">② 只打存档 · 改崩 1 秒满血复活</text>
+            <text id="sum-3" x="640" y="466" text-anchor="middle" class="t-title" font-size="44" fill="#2563eb">③ 善用分支 · 平行宇宙大胆试错</text>
+            <text x="640" y="552" text-anchor="middle" class="t-sub" font-size="26">点赞收藏这套防改废心法 · 下次再也不怕 AI 把项目改崩</text>
+          </g>
+        </g>
+      </svg>
+
+      <!-- VHS 终端实录画中画精致暖色相框 (契约 2.2.3: 绝不操作 video.play/currentTime) -->
+      <div id="vhs-wrapper" class="video-frame-wrapper">
+        <div class="vhs-caption-banner">实录对比：告别黑框冲突 → 一句话安全存档</div>
+        <video id="vhs-video" class="clip" src="./recordings/git_panic.mp4" data-start="8.0" data-duration="5.0" data-track-index="1" muted></video>
+      </div>
+    </main>
+
+    <section class="subtitle-zone">
+      <div id="subtitle-pill" class="subtitle-pill">昨晚是不是又让 AI 改一个小 Bug</div>
+    </section>
+
+    <aside class="ip-dock">
+      <div id="ip-avatar-frame" class="ip-avatar-frame">
+        <img class="ip-avatar-img" data-state="explain_closed" src="../../apps/studio/brand/assets/avatar/explain_closed.png" alt="explain closed" />
+        <img class="ip-avatar-img" data-state="explain_open" src="../../apps/studio/brand/assets/avatar/explain_open.png" alt="explain open" />
+        <img class="ip-avatar-img" data-state="shocked" src="../../apps/studio/brand/assets/avatar/shocked.png" alt="shocked" />
+        <img class="ip-avatar-img" data-state="sarcastic" src="../../apps/studio/brand/assets/avatar/sarcastic.png" alt="sarcastic" />
+        <img class="ip-avatar-img" data-state="coding" src="../../apps/studio/brand/assets/avatar/coding.png" alt="coding" />
+        <img class="ip-avatar-img" data-state="summary" src="../../apps/studio/brand/assets/avatar/summary.png" alt="summary" />
+      </div>
+      <div class="ip-meta">
+        <div class="ip-name">卡皮巴拉 · AI 搭子</div>
+        <div id="ip-emotion-tag" class="ip-emotion-tag">☕ 淡定讲解中</div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../../apps/studio/node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../apps/studio/brand/ip-avatar.js"></script>
+  <script src="./aligned/alignment_data.js"></script>
+  <script src="./timeline.js"></script>
+</body>
+</html>

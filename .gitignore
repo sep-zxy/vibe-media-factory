@@ -1,0 +1,32 @@
+# Temp & cache
+.agent-tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments & Node
+.venv/
+node_modules/
+.pnpm-store/
+
+# Secrets & local state
+.env
+.env.local
+browser-profiles/
+*.db
+*.db-journal
+*.db-wal
+
+# Heavy media binaries
+*.mp4
+*.wav
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.flac
+episodes/*/dist/
+episodes/*/aligned/
+episodes/*/recordings/*.mp4

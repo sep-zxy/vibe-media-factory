@@ -1,0 +1,119 @@
+{
+  "episode_id": "ep01-no-need-learn-git",
+  "title": "AI 时代，你不用“学” Git",
+  "track": "C",
+  "hook_title_bilibili": "AI 时代，你真的不用“学” Git！3 分钟掌握防改废存档心法【Vibe Coding 实战】",
+  "hook_title_douyin": "别再背 Git 命令了！让 AI 改废十版代码的救命存档心法",
+  "hook_title_xhs": "AI 编程总把项目改崩？你不用学 Git，只要会这 3 个存档招式",
+  "tags": ["AI编程", "VibeCoding", "Git", "Cursor", "ClaudeCode", "程序员效率"],
+  "douyin_clip_beats": ["beat_01_hook", "beat_02_myth", "beat_03_checkpoint", "beat_04_parallel"],
+  "beats": [
+    {
+      "beat_id": "beat_01_hook",
+      "title": "灾难救援：连改十版彻底改废",
+      "track": "C",
+      "emotion": "shocked",
+      "spoken_script": "昨晚是不是又让 AI 改一个小 Bug，结果连改十版把整个项目彻底改废，连最初能跑的版本都找不回来了？",
+      "xhs_card_headline": "让 AI 改一个小 Bug",
+      "xhs_card_subline": "连改十版直接改废？别慌，缺的只是存档点",
+      "visual_mode": "svg_gsap",
+      "cue_keywords": {
+        "bug_pop": "Bug",
+        "crash_glitch_trigger": "改废",
+        "lost_version": "找不回来"
+      }
+    },
+    {
+      "beat_id": "beat_02_myth",
+      "title": "反直觉破局：告别黑框死背命令",
+      "track": "C",
+      "emotion": "sarcastic",
+      "spoken_script": "很多人一听 Git 就头大，以为要死背几十条黑框命令。错！AI 时代你根本不用学 Git，你只需要理解游戏里的存档点。",
+      "xhs_card_headline": "AI 时代不用“学” Git",
+      "xhs_card_subline": "忘掉死背黑框命令，把它当成游戏 SL 存档机",
+      "visual_mode": "vhs_terminal",
+      "cue_keywords": {
+        "terminal_show": "黑框命令",
+        "myth_break": "根本不用学",
+        "savepoint_idea": "存档点"
+      },
+      "recording_spec": {
+        "tape_file": "recordings/git_panic.tape",
+        "output_mp4": "recordings/git_panic.mp4"
+      }
+    },
+    {
+      "beat_id": "beat_03_checkpoint",
+      "title": "第一招：开改前锁定发光存档点",
+      "track": "C",
+      "emotion": "explain",
+      "spoken_script": "第一招叫开改先存档。直接用大白话告诉 AI 帮我打一个安全存档点，时间线立刻亮起绿色锚点，哪怕后面改炸也能一秒读档复活。",
+      "xhs_card_headline": "招式一：开改前打存档点",
+      "xhs_card_subline": "一句大白话锁定绿色锚点，改炸 1 秒满血读档",
+      "visual_mode": "svg_gsap",
+      "cue_keywords": {
+        "archive_anchor_pop": "存档点",
+        "timeline_glow": "时间线",
+        "instant_restore": "读档复活"
+      }
+    },
+    {
+      "beat_id": "beat_04_parallel",
+      "title": "第二招：平行宇宙试验田平滑分叉合入",
+      "track": "C",
+      "emotion": "coding",
+      "spoken_script": "第二招叫平行宇宙试验田。想做大胆重构又怕弄坏主线，让 AI 分叉出一条独立实验分支，跑通就丝滑合入主线，翻车就直接一键销毁。",
+      "xhs_card_headline": "招式二：平行宇宙试验田",
+      "xhs_card_subline": "主线零污染：实验分支跑通就合入，翻车一键销毁",
+      "visual_mode": "svg_gsap",
+      "cue_keywords": {
+        "branch_fork": "分叉",
+        "branch_merge": "合入主线",
+        "branch_drop": "一键销毁"
+      }
+    },
+    {
+      "beat_id": "beat_05_workflow",
+      "title": "铁律心法：你做决策，AI 当副驾驶",
+      "track": "C",
+      "emotion": "explain",
+      "spoken_script": "记住这条铁律：命令行脏活全交给 AI 副驾驶，你只管三个节奏——每次改动前存档，大重构走分支，实测通过再合并。",
+      "xhs_card_headline": "AI 编程防改废三条铁律",
+      "xhs_card_subline": "改动前存档 · 大重构开分支 · 验收通过再合并",
+      "visual_mode": "openscreen_manual",
+      "cue_keywords": {
+        "rule_one": "改动前存档",
+        "rule_two": "走分支",
+        "rule_three": "再合并"
+      },
+      "recording_spec": {
+        "stage_commands": [
+          "git init -b main",
+          "Set-Content -Path 'app.ts' -Value 'export const status = \"clean\";'",
+          "git add . ; git commit -m 'chore: safe checkpoint before AI edit'"
+        ],
+        "clipboard_prompt": "在重构之前先帮我创建一个 Git 存档点，然后切一条 feat/experiment 分支做实验。",
+        "walkthrough_steps": [
+          "1. 打开 OpenScreen（1920x1080, 60fps, 开启点击自动 Zoom）",
+          "2. 粘贴剪贴板指令给 AI，录制自动创建分支与回滚演示",
+          "3. 导出为 episodes/ep01-no-need-learn-git/recordings/ide_copilot.mp4"
+        ]
+      }
+    },
+    {
+      "beat_id": "beat_06_summary",
+      "title": "三句话收尾：收藏这套防崩心法",
+      "track": "C",
+      "emotion": "summary",
+      "spoken_script": "总结就三句话：不背命令、只打存档、善用分支。点赞收藏这套防改废心法，下次再也不怕 AI 把你的项目改崩。",
+      "xhs_card_headline": "三句话告别 AI 改崩代码",
+      "xhs_card_subline": "不背命令 · 只打存档 · 善用分支（建议收藏）",
+      "visual_mode": "svg_gsap",
+      "cue_keywords": {
+        "sum_1": "不背命令",
+        "sum_2": "只打存档",
+        "sum_3": "善用分支"
+      }
+    }
+  ]
+}

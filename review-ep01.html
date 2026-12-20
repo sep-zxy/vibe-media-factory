@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Media Factory · EP01 温暖手账科普版一站式验收看板</title>
+  <style>
+    :root {
+      --bg: #f6f1e9;
+      --stage: #fffcf7;
+      --card: #ffffff;
+      --soft: #f5ede1;
+      --border: #e4d8c8;
+      --ink: #221d1a;
+      --muted: #6e6259;
+      --orange: #ea580c;
+      --orange-soft: #ffedd5;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --hl: #fef08a;
+      --shadow: 0 12px 32px rgba(68, 48, 28, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(#d4c3ae 1.1px, transparent 1.1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      line-height: 1.55;
+      padding: 32px 24px 80px;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    header.hero {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 20px; padding: 28px 32px; border-radius: 24px;
+      background: var(--stage); border: 2px solid var(--border); box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .kicker { font-size: 13px; font-weight: 900; letter-spacing: 0.1em; color: var(--orange); margin-bottom: 6px; }
+    h1 { font-size: 32px; font-weight: 900; letter-spacing: -0.02em; }
+    h1 mark { background: var(--hl); padding: 0 8px; border-radius: 8px; }
+    .sub { color: var(--muted); font-size: 15px; margin-top: 6px; font-weight: 600; }
+    .badge {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(234, 88, 12, 0.35);
+    }
+    .badge.green { background: var(--green-soft); color: var(--green); border-color: rgba(21, 128, 61, 0.35); }
+    .badge.blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(37, 99, 235, 0.35); }
+
+    section { margin-bottom: 44px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px;
+      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px dashed var(--border);
+    }
+    h2 { font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .hint { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .video-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 980px) { .video-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 22px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .card-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 800; font-size: 16px; }
+    video { width: 100%; border-radius: 14px; background: #1a1b26; display: block; border: 1.5px solid var(--border); }
+    .video-vertical { max-height: 620px; width: auto; max-width: 100%; margin: 0 auto; }
+    .meta-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    .xhs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    @media (max-width: 1180px) { .xhs-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 720px) { .xhs-grid { grid-template-columns: repeat(2, 1fr); } }
+    .xhs-item {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 10px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .xhs-item:hover { transform: translateY(-4px); border-color: var(--orange); }
+    .xhs-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
+    .xhs-cap { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--ink); text-align: center; }
+
+    .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    @media (max-width: 980px) { .avatar-grid { grid-template-columns: repeat(3, 1fr); } }
+    .avatar-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 12px; text-align: center; box-shadow: var(--shadow);
+    }
+    .checker {
+      border-radius: 12px; padding: 8px;
+      background-color: #f5ede1;
+      background-image:
+        linear-gradient(45deg, #e8dccb 25%, transparent 25%),
+        linear-gradient(-45deg, #e8dccb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e8dccb 75%),
+        linear-gradient(-45deg, transparent 75%, #e8dccb 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
+    }
+    .checker img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; }
+    .avatar-name { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--orange); font-family: Consolas, monospace; }
+
+    .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+    .radar-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+    }
+    .radar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .radar-title { font-size: 16px; font-weight: 900; line-height: 1.35; }
+    .radar-title a { color: var(--ink); text-decoration: none; }
+    .radar-title a:hover { color: var(--orange); text-decoration: underline; }
+    .radar-sum { font-size: 13px; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; }
+    @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+    .audio-box { background: var(--soft); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+    .audio-box label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+    audio { width: 100%; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(25, 20, 15, 0.9);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 16px; border: 3px solid var(--orange); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="kicker">VIBE MEDIA FACTORY · 风格 A（温暖手账杂志科普风）+ 卡皮巴拉 IP</div>
+        <h1>EP01《AI 时代，你不用“学” Git》<mark>重制版成品验收</mark></h1>
+        <p class="sub">一镜到底物理时间线动效 · 独立原生小红书 5 图套卡 · 水豚 6 差分透明立绘 · 卡兹克 AIHOT 真实信源雷达</p>
+      </div>
+      <span class="badge green">EDITORIAL WARM · CAPYBARA EDITION</span>
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2>1. 双端成品视频实播 <span class="badge">60fps · 一镜到底物理时间线</span></h2>
+        <span class="hint">温暖米白手账底纹 + 连续生长时间线 + 弹性锚点涟漪 + 平行宇宙分叉合入 + 水豚语音弹跳</span>
+      </div>
+      <div class="video-grid">
+        <div class="card">
+          <div class="card-title"><span>B站横屏完整版 · 1920×1080 (16:9)</span><span class="badge">60fps · 59.77s</span></div>
+          <video controls preload="metadata" src="./episodes/ep01-no-need-learn-git/dist/bilibili_16x9.mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>抖音竖屏高能版 · 1080×1920 (9:16)</span><span class="badge blue">60fps · 39.35s</span></div>
+          <video class="video-vertical" controls preload="metadata" src="./episodes/ep01-no-need-learn-git/dist/douyin_9x16.mp4"></video>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>2. 独立原生小红书 3:4 爆款图文套卡 <span class="badge green">彻底告别视频截帧 · 1080×1440</span></h2>
+        <span class="hint">独立模板渲染：高点击封面 + 痛点对比 + 招式一图解 + 招式二图解 + 收藏抄作业尾卡（点击放大）</span>
+      </div>
+      <div class="xhs-grid">
+        <div class="xhs-item" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./episodes/ep01-no-need-learn-git/dist/xhs_cards/card_01_cover.png" alt="封面卡" />
+          <div class="xhs-cap">01 · 高点击封面</div>
+        </div>
+        <div class="xhs-item" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./episodes/ep01-no-need-learn-git/dist/xhs_cards/card_02_contrast.png" alt="对比卡" />
+          <div class="xhs-cap">02 · 痛点对比卡</div>
+        </div>
+        <div class="xhs-item" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./episodes/ep01-no-need-learn-git/dist/xhs_cards/card_03_checkpoint.png" alt="存档图解" />
+          <div class="xhs-cap">03 · 招式一存档图解</div>
+        </div>
+        <div class="xhs-item" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./episodes/ep01-no-need-learn-git/dist/xhs_cards/card_04_branch.png" alt="平行宇宙" />
+          <div class="xhs-cap">04 · 招式二平行分支</div>
+        </div>
+        <div class="xhs-item" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./episodes/ep01-no-need-learn-git/dist/xhs_cards/card_05_checklist.png" alt="收藏尾卡" />
+          <div class="xhs-cap">05 · 收藏抄作业尾卡</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>3. 卡皮巴拉（水豚）6 差分透明底立绘 <span class="badge">松耦合可随时替换</span></h2>
+        <span class="hint">以 capybara.png 为基准生成 6 种表情并自动去除白底，随时可一键替换其他 IP</span>
+      </div>
+      <div class="avatar-grid">
+        <div class="avatar-card"><div class="checker"><img src="./apps/studio/brand/assets/avatar/explain_closed.png" alt="explain_closed"/></div><div class="avatar-name">explain_closed</div></div>
+        <div class="avatar-card"><div class="checker"><img src="./apps/studio/brand/assets/avatar/explain_open.png" alt="explain_open"/></div><div class="avatar-name">explain_open</div></div>
+        <div class="avatar-card"><div class="checker"><img src="./apps/studio/brand/assets/avatar/shocked.png" alt="shocked"/></div><div class="avatar-name">shocked</div></div>
+        <div class="avatar-card"><div class="checker"><img src="./apps/studio/brand/assets/avatar/sarcastic.png" alt="sarcastic"/></div><div class="avatar-name">sarcastic</div></div>
+        <div class="avatar-card"><div class="checker"><img src="./apps/studio/brand/assets/avatar/coding.png" alt="coding"/></div><div class="avatar-name">coding</div></div>
+        <div class="avatar-card"><div class="checker"><img src="./apps/studio/brand/assets/avatar/summary.png" alt="summary"/></div><div class="avatar-name">summary</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>4. 今日多源真实信源雷达 <span class="badge">卡兹克 AIHOT OpenAPI + GitHub + PH + Lobste.rs + HN</span></h2>
+        <span class="hint">本次实抓 59 条海外与中文精选热点，Top 5 已通过 topic_brief.schema.json 校验</span>
+      </div>
+      <div class="radar-grid">
+        <div class="radar-card">
+          <div class="radar-top"><span class="badge">🔥 卡兹克 AIHOT · 赛道 C</span><span class="badge green">8.83分 · WINDOW_GOLD</span></div>
+          <div class="radar-title"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank">Anthropic 宣布扩大 Claude 在 AI 研究上的防护限制</a></div>
+          <div class="radar-sum">Anthropic 联创亲述两道防线的原理与代价，并解释内部模型为何不受限，读者可据此理解前沿实验室的安全权衡。</div>
+        </div>
+        <div class="radar-card">
+          <div class="radar-top"><span class="badge">🔥 卡兹克 AIHOT · 赛道 B</span><span class="badge green">8.59分 · WINDOW_GOLD</span></div>
+          <div class="radar-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本</a></div>
+          <div class="radar-sum">面向高负载并行子智能体，默认思考档匹配最高智能分同时输出 token 减少 40% 以上，编码回合最快快 2 倍。</div>
+        </div>
+        <div class="radar-card">
+          <div class="radar-top"><span class="badge">🔥 卡兹克 AIHOT · 赛道 C</span><span class="badge green">8.39分 · WINDOW_GOLD</span></div>
+          <div class="radar-title"><a href="https://x.com/arena/status/2134006040937337336" target="_blank">GPT-6.3 Astra (Medium) 上架 Arena，限时开放 Direct Mode 测试</a></div>
+          <div class="radar-sum">Arena 宣布可在 Direct Mode 限时测试 OpenAI 新模型，适合抢先做中文实战对比选题。</div>
+        </div>
+        <div class="radar-card">
+          <div class="radar-top"><span class="badge blue">★ GitHub 信息差 · 赛道 C</span><span class="badge green">10.54分 · WINDOW_GOLD</span></div>
+          <div class="radar-title"><a href="https://github.com/DietrichGebert/ponytail" target="_blank">[GitHub 216k★] ponytail：让 AI 像最懒资深工程师一样少写废代码</a></div>
+          <div class="radar-sum">Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</div>
+        </div>
+        <div class="radar-card">
+          <div class="radar-top"><span class="badge blue">★ GitHub 信息差 · 赛道 C</span><span class="badge green">9.92分 · WINDOW_GOLD</span></div>
+          <div class="radar-title"><a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank">[GitHub 188k★] AutoGPT：一键搭建研究/内容/运营多智能体团队</a></div>
+          <div class="radar-sum">AutoGPT gives you a team of AI experts for research, content, sales, and operations.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>5. VHS 终端实录原片 &amp; FunASR 精修干声对比</h2>
+        <span class="hint">原始 66.92s 干声经 FunASR 压缩长停顿至 59.755s（误差 5.10ms）</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><span>VHS 自动化终端实录 · git_panic.mp4</span><span class="badge">1920×1080 · 60fps</span></div>
+          <video controls preload="metadata" src="./episodes/ep01-no-need-learn-git/recordings/git_panic.mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>FunASR 精修前后干声</span><span class="badge green">drift 5.10ms</span></div>
+          <div class="audio-box"><label>原始干声 · raw_voice.wav (66.92s)</label><audio controls src="./episodes/ep01-no-need-learn-git/raw_voice.wav"></audio></div>
+          <div class="audio-box"><label>精修干声 · aligned/clean_voice.wav (59.755s)</label><audio controls src="./episodes/ep01-no-need-learn-git/aligned/clean_voice.wav"></audio></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+  </script>
+</body>
+</html>

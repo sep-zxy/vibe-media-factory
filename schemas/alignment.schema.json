@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibe-media-factory.local/schemas/alignment.schema.json",
+  "title": "AudioAlignment",
+  "description": "真声精修后的毫秒级词时间戳、Beat 触发点与 60fps RMS 振幅包络",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "audio_file",
+    "duration_sec",
+    "fps",
+    "total_frames",
+    "douyin_clip_range_sec",
+    "words",
+    "beats",
+    "rms_60fps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "episode_id": { "type": "string", "minLength": 1 },
+    "audio_file": { "type": "string", "minLength": 1 },
+    "duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "fps": { "type": "integer", "const": 60 },
+    "total_frames": { "type": "integer", "minimum": 1 },
+    "douyin_clip_range_sec": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": 0 },
+        { "type": "number", "exclusiveMinimum": 0 }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["w", "start", "end"],
+        "additionalProperties": false,
+        "properties": {
+          "w": { "type": "string", "minLength": 1 },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "beat_id",
+          "track",
+          "start",
+          "end",
+          "emotion",
+          "xhs_peak_snapshot_sec",
+          "subtitle_lines",
+          "cue_points"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "beat_id": { "type": "string", "minLength": 1 },
+          "track": { "type": "string", "enum": ["A", "B", "C"] },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "emotion": {
+            "type": "string",
+            "enum": ["explain", "shocked", "sarcastic", "coding", "summary"]
+          },
+          "xhs_peak_snapshot_sec": { "type": "number", "minimum": 0 },
+          "subtitle_lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "start", "end"],
+              "additionalProperties": false,
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "start": { "type": "number", "minimum": 0 },
+                "end": { "type": "number", "minimum": 0 }
+              }
+            }
+          },
+          "cue_points": {
+            "type": "object",
+            "additionalProperties": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "rms_60fps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 }
+    }
+  }
+}

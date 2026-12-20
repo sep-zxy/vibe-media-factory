@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibe-media-factory.local/schemas/topic_brief.schema.json",
+  "title": "TopicBrief",
+  "description": "每日 X/Reddit/aihot 信息差热点雷达候选简报结构",
+  "type": "object",
+  "required": [
+    "generated_at",
+    "window_hours",
+    "total_candidates",
+    "top_topics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_hours": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total_candidates": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "top_topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "source",
+          "source_url",
+          "subreddit_or_author",
+          "track",
+          "summary",
+          "keywords",
+          "engagement",
+          "china_gap",
+          "scores",
+          "hook_titles",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "enum": ["aihot", "reddit", "x", "github", "producthunt", "lobsters", "hn"] },
+          "source_url": { "type": "string", "format": "uri" },
+          "subreddit_or_author": { "type": "string", "minLength": 1 },
+          "track": { "type": "string", "enum": ["A", "B", "C"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "keywords": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "minItems": 1
+          },
+          "engagement": {
+            "type": "object",
+            "required": ["score", "comments", "comment_ratio"],
+            "additionalProperties": false,
+            "properties": {
+              "score": { "type": "integer", "minimum": 0 },
+              "comments": { "type": "integer", "minimum": 0 },
+              "comment_ratio": { "type": "number", "minimum": 0 },
+              "bookmarks": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "china_gap": {
+            "type": "object",
+            "required": ["window", "bilibili_count_7d", "xhs_count_7d", "multiplier"],
+            "additionalProperties": false,
+            "properties": {
+              "window": {
+                "type": "string",
+                "enum": ["WINDOW_GOLD", "WINDOW_SILVER", "RED_OCEAN"]
+              },
+              "bilibili_count_7d": { "type": "integer", "minimum": 0 },
+              "xhs_count_7d": { "type": "integer", "minimum": 0 },
+              "multiplier": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          },
+          "scores": {
+            "type": "object",
+            "required": [
+              "controversy",
+              "pain_or_money",
+              "visual_demo",
+              "china_gap",
+              "weighted_total"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "controversy": { "type": "number", "minimum": 0, "maximum": 10 },
+              "pain_or_money": { "type": "number", "minimum": 0, "maximum": 10 },
+              "visual_demo": { "type": "number", "minimum": 0, "maximum": 10 },
+              "china_gap": { "type": "number", "minimum": 0, "maximum": 10 },
+              "weighted_total": { "type": "number", "minimum": 0, "maximum": 15 }
+            }
+          },
+          "hook_titles": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "minItems": 1
+          },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

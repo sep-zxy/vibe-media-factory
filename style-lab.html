@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Media Factory · 大众化视觉风格 & 萌宠 IP 选型实验室</title>
+  <style>
+    /* =====================================================================
+     * 3 套大众化视觉主题变量（彻底告别暗黑极客风）
+     * ===================================================================== */
+    :root,
+    [data-theme="editorial"] {
+      /* 风格 A：温暖手账 / 杂志科普风 */
+      --page-bg: #f6f1e9;
+      --stage-bg: #fffcf7;
+      --stage-grid: rgba(120, 100, 80, 0.11);
+      --card-bg: #ffffff;
+      --card-soft: #f5ede1;
+      --ink: #221d1a;
+      --muted: #6e6259;
+      --border: #e4d8c8;
+      --border-w: 1.5px;
+      --shadow: 0 12px 32px rgba(68, 48, 28, 0.08);
+      --hard-shadow: 0 8px 22px rgba(68, 48, 28, 0.09);
+      --accent: #ea580c;
+      --accent-soft: #ffedd5;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --branch: #2563eb;
+      --branch-soft: #dbeafe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --highlight: #fef08a;
+      --radius: 20px;
+      --stage-stroke: 2px;
+      --font-display: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    }
+
+    [data-theme="apple"] {
+      /* 风格 B：Apple / Notion 极简亮色风 */
+      --page-bg: #f3f5f9;
+      --stage-bg: #ffffff;
+      --stage-grid: rgba(15, 23, 42, 0.055);
+      --card-bg: #ffffff;
+      --card-soft: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-w: 1px;
+      --shadow: 0 18px 44px rgba(15, 23, 42, 0.07);
+      --hard-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --branch: #7c3aed;
+      --branch-soft: #f5f3ff;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --highlight: #dbeafe;
+      --radius: 24px;
+      --stage-stroke: 1.5px;
+      --font-display: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="comic"] {
+      /* 风格 C：高饱和趣味手绘白板 / 漫画风 */
+      --page-bg: #fff8dc;
+      --stage-bg: #fffef7;
+      --stage-grid: rgba(24, 24, 27, 0.09);
+      --card-bg: #ffffff;
+      --card-soft: #fef9c3;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #18181b;
+      --border-w: 2.5px;
+      --shadow: 6px 6px 0px #18181b;
+      --hard-shadow: 5px 5px 0px #18181b;
+      --accent: #f43f5e;
+      --accent-soft: #ffe4e6;
+      --ok: #16a34a;
+      --ok-soft: #bbf7d0;
+      --branch: #2563eb;
+      --branch-soft: #bfdbfe;
+      --danger: #e11d48;
+      --danger-soft: #fecdd3;
+      --highlight: #fde047;
+      --radius: 18px;
+      --stage-stroke: 3px;
+      --font-display: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: var(--font-display);
+      line-height: 1.55;
+      padding: 28px 24px 80px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; }
+
+    /* 顶部控制栏 */
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 18px; padding: 22px 26px; border-radius: var(--radius);
+      background: var(--card-bg); border: var(--border-w) solid var(--border);
+      box-shadow: var(--shadow); margin-bottom: 28px;
+    }
+    .top-bar h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
+    .top-bar p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    .switcher-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      cursor: pointer; border: var(--border-w) solid var(--border);
+      background: var(--card-soft); color: var(--ink);
+      padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 14px;
+      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.active {
+      background: var(--ink); color: #ffffff; border-color: var(--ink);
+    }
+
+    section { margin-bottom: 42px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .sec-head h2 { font-size: 21px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid currentColor;
+    }
+    .hint { font-size: 13px; color: var(--muted); }
+
+    /* IP 候选选择条 */
+    .ip-picker {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    @media (max-width: 820px) { .ip-picker { grid-template-columns: 1fr; } }
+    .ip-card {
+      display: flex; align-items: center; gap: 16px; padding: 14px 18px;
+      border-radius: var(--radius); background: var(--card-bg);
+      border: var(--border-w) solid var(--border); box-shadow: var(--hard-shadow);
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .ip-card:hover { transform: translateY(-3px); }
+    .ip-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--hard-shadow);
+    }
+    .ip-card img {
+      width: 92px; height: 92px; border-radius: 16px; object-fit: cover;
+      background: #fff; border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .ip-card h3 { font-size: 17px; font-weight: 900; }
+    .ip-card p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* 一镜到底 GSAP 物理时间线舞台 */
+    .player-shell {
+      background: var(--card-bg); border: var(--border-w) solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
+    }
+    .controls-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      margin-bottom: 16px; padding: 10px 16px; border-radius: 14px;
+      background: var(--card-soft); border: 1px solid var(--border);
+    }
+    .play-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: var(--border-w) solid var(--ink);
+      background: var(--ink); color: #fff; font-size: 16px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .scrubber { flex: 1; min-width: 180px; accent-color: var(--accent); cursor: pointer; height: 6px; }
+    .time-readout { font-family: Consolas, monospace; font-weight: 800; font-size: 14px; min-width: 82px; text-align: right; }
+    .beat-jump { display: flex; gap: 6px; flex-wrap: wrap; }
+    .jump-chip {
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card-bg); color: var(--ink); cursor: pointer;
+    }
+    .jump-chip:hover { background: var(--highlight); }
+
+    .stage-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: calc(var(--radius) - 4px); overflow: hidden;
+      background-color: var(--stage-bg);
+      background-image:
+        linear-gradient(to right, var(--stage-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--stage-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border: var(--stage-stroke) solid var(--border);
+    }
+    .stage-header {
+      position: absolute; top: 18px; left: 22px; right: 22px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 10;
+    }
+    .beat-tag {
+      padding: 7px 16px; border-radius: 999px; font-weight: 900; font-size: 14px;
+      background: var(--card-bg); border: var(--border-w) solid var(--border);
+      box-shadow: var(--hard-shadow);
+    }
+    .engine-tag {
+      font-family: Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .stage-svg { width: 100%; height: 100%; display: block; }
+    .stage-footer {
+      position: absolute; bottom: 18px; left: 22px; right: 22px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; z-index: 10;
+    }
+    .sub-bubble {
+      flex: 1; padding: 14px 22px; border-radius: 16px;
+      background: var(--card-bg); border: var(--border-w) solid var(--border);
+      box-shadow: var(--hard-shadow); font-size: 20px; font-weight: 900;
+    }
+    .sub-bubble mark {
+      background: var(--highlight); color: var(--ink); padding: 1px 6px; border-radius: 6px;
+    }
+    .stage-mascot {
+      display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 10px;
+      border-radius: 18px; background: var(--card-bg);
+      border: var(--border-w) solid var(--border); box-shadow: var(--hard-shadow);
+      flex-shrink: 0;
+    }
+    .stage-mascot img {
+      width: 68px; height: 68px; border-radius: 14px; object-fit: cover;
+      background: #fff; border: 1px solid var(--border);
+    }
+    .mascot-mood { font-size: 13px; font-weight: 900; color: var(--accent); }
+    .mascot-name { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    /* 原生小红书 3:4 爆款图文套卡 */
+    .xhs-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    @media (max-width: 1120px) { .xhs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .xhs-grid { grid-template-columns: 1fr; } }
+
+    .xhs-card {
+      aspect-ratio: 3 / 4; border-radius: var(--radius);
+      background: var(--stage-bg); border: var(--border-w) solid var(--border);
+      box-shadow: var(--hard-shadow); padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .xhs-kicker {
+      font-size: 11px; font-weight: 900; letter-spacing: 0.08em;
+      color: var(--accent); text-transform: uppercase;
+    }
+    .xhs-cover-title {
+      font-size: 28px; font-weight: 900; line-height: 1.22; margin-top: 8px;
+    }
+    .xhs-cover-title span {
+      background: var(--highlight); padding: 0 6px; border-radius: 6px;
+    }
+    .xhs-cover-sub {
+      font-size: 14px; color: var(--muted); font-weight: 700; margin-top: 8px;
+    }
+    .xhs-cover-art {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 10px 0;
+    }
+    .xhs-cover-art img {
+      width: 132px; height: 132px; border-radius: 22px; object-fit: cover;
+      border: var(--border-w) solid var(--border); background: #fff;
+      box-shadow: var(--hard-shadow);
+    }
+    .xhs-stamp {
+      display: inline-block; padding: 6px 12px; border-radius: 10px;
+      background: var(--danger-soft); color: var(--danger);
+      font-weight: 900; font-size: 12px; border: 1.5px solid var(--danger);
+      transform: rotate(-4deg);
+    }
+    .xhs-card-h { font-size: 20px; font-weight: 900; margin-top: 4px; }
+    .vs-box {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0; flex: 1;
+    }
+    .vs-bad, .vs-good {
+      padding: 12px; border-radius: 14px; font-size: 13px; font-weight: 700;
+      border: 1.5px solid;
+    }
+    .vs-bad { background: var(--danger-soft); border-color: var(--danger); color: var(--ink); }
+    .vs-good { background: var(--ok-soft); border-color: var(--ok); color: var(--ink); }
+    .step-list { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; flex: 1; justify-content: center; }
+    .step-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 12px; background: var(--card-bg); border: 1.5px solid var(--border);
+      font-size: 13px; font-weight: 700;
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 8px; background: var(--accent);
+      color: #fff; font-weight: 900; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .xhs-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 800; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+
+    /* 今日真实信源雷达池 */
+    .radar-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px;
+    }
+    .radar-card {
+      background: var(--card-bg); border: var(--border-w) solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--hard-shadow);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .radar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .src-tag {
+      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+      background: var(--branch-soft); color: var(--branch);
+    }
+    .src-tag.aihot { background: var(--accent-soft); color: var(--accent); }
+    .score-tag {
+      font-family: Consolas, monospace; font-size: 12px; font-weight: 900;
+      padding: 3px 9px; border-radius: 999px; background: var(--ok-soft); color: var(--ok);
+    }
+    .radar-title { font-size: 16px; font-weight: 900; line-height: 1.35; }
+    .radar-title a { color: var(--ink); text-decoration: none; }
+    .radar-title a:hover { color: var(--accent); text-decoration: underline; }
+    .radar-sum { font-size: 13px; color: var(--muted); }
+    .radar-meta { font-size: 12px; color: var(--muted); font-family: Consolas, monospace; }
+  </style>
+</head>
+<body data-theme="editorial">
+  <div class="wrap">
+    <!-- 顶部风格切换控制台 -->
+    <header class="top-bar">
+      <div>
+        <h1>Vibe Media Factory · 大众化风格 &amp; IP 选型实验室</h1>
+        <p>一键切换 3 套明亮大众化视觉风格与 3 只萌宠潮玩 IP，实时体验一镜到底物理动效 + 原生小红书图文 + 卡兹克 AIHOT 真实信源</p>
+      </div>
+      <div class="switcher-group">
+        <button class="btn active" data-set-theme="editorial">风格 A · 手账杂志科普风</button>
+        <button class="btn" data-set-theme="apple">风格 B · Apple 极简亮色风</button>
+        <button class="btn" data-set-theme="comic">风格 C · 趣味手绘漫画风</button>
+      </div>
+    </header>
+
+    <!-- 1. 萌宠潮玩 IP 候选切换 -->
+    <section>
+      <div class="sec-head">
+        <h2>1. 选择你的大众化萌宠 IP <span class="pill">点击即可同步到下方视频与小红书封面</span></h2>
+        <span class="hint">内容硬核，但 IP 亲切有反差萌，后续可延展 6 种表情差分与周边</span>
+      </div>
+      <div class="ip-picker">
+        <div class="ip-card active" data-set-ip="capybara">
+          <img src="./apps/studio/brand/assets/ip_candidates/capybara.png" alt="卡皮巴拉" />
+          <div>
+            <h3>卡皮巴拉 · 淡定水豚</h3>
+            <p>戴工牌 + 圆框眼镜 + 咖啡杯，情绪稳定、全网国民度拉满</p>
+          </div>
+        </div>
+        <div class="ip-card" data-set-ip="shiba">
+          <img src="./apps/studio/brand/assets/ip_candidates/shiba.png" alt="柴犬" />
+          <div>
+            <h3>阿柴 · 暖萌柴犬</h3>
+            <p>米色卫衣 + 工牌，表情张力大、震惊/吐槽反差感极强</p>
+          </div>
+        </div>
+        <div class="ip-card" data-set-ip="orange_cat">
+          <img src="./apps/studio/brand/assets/ip_candidates/orange_cat.png" alt="橘猫" />
+          <div>
+            <h3>胖橘 · 机灵橘猫</h3>
+            <p>薄荷绿卫衣 + 小眼镜，自带聪明搭子与轻松搞钱亲和力</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 一镜到底 GSAP 物理时间线动效演示 -->
+    <section>
+      <div class="sec-head">
+        <h2>2. 真正的「一镜到底」SVG + GSAP 物理时间线动效 <span class="pill">可拖动逐帧体验</span></h2>
+        <span class="hint">不再是 6 页割裂 PPT！同一舞台连续推演：灾难坍塌 → 锁定存档 → 平行分叉试错 → 丝滑合入</span>
+      </div>
+      <div class="player-shell">
+        <div class="controls-row">
+          <button id="playBtn" class="play-btn" title="播放/暂停">❚❚</button>
+          <input id="scrubber" class="scrubber" type="range" min="0" max="12" step="0.02" value="0" />
+          <div id="timeReadout" class="time-readout">0.0s / 12.0s</div>
+          <div class="beat-jump">
+            <button class="jump-chip" data-jump="1.8">Beat 1 灾难坍塌</button>
+            <button class="jump-chip" data-jump="4.8">Beat 2 一秒读档</button>
+            <button class="jump-chip" data-jump="7.8">Beat 3 平行试验田</button>
+            <button class="jump-chip" data-jump="10.8">Beat 4 丝滑合入</button>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <div class="stage-header">
+            <div id="beatTag" class="beat-tag">BEAT 01 · AI 裸奔连改 10 版崩溃现场</div>
+            <div class="engine-tag">HyperFrames · Deterministic 60fps · GSAP Physics</div>
+          </div>
+
+          <svg id="heroSvg" class="stage-svg" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+            <g id="cameraRig">
+              <!-- 主时间线基底 -->
+              <path id="mainLineBg" d="M 150 365 L 1050 365" fill="none" stroke="var(--border)" stroke-width="10" stroke-linecap="round" />
+              <!-- 主时间线生长绿线 -->
+              <path id="mainLineOk" d="M 150 365 L 1050 365" fill="none" stroke="var(--ok)" stroke-width="10" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900" />
+              <!-- 崩溃段红线 -->
+              <path id="crashLine" d="M 430 365 L 720 365" fill="none" stroke="var(--danger)" stroke-width="11" stroke-linecap="round" stroke-dasharray="290" stroke-dashoffset="290" />
+
+              <!-- 平行宇宙分叉与合入贝塞尔曲线 -->
+              <path id="branchCurve" d="M 430 365 C 510 365, 535 210, 625 210 L 815 210 C 895 210, 915 365, 980 365" fill="none" stroke="var(--branch)" stroke-width="10" stroke-linecap="round" stroke-dasharray="780" stroke-dashoffset="780" />
+
+              <!-- 一键读档时光倒流弧线 -->
+              <path id="rollbackCurve" d="M 720 398 Q 575 510 430 398" fill="none" stroke="var(--accent)" stroke-width="7" stroke-dasharray="380" stroke-dashoffset="380" stroke-linecap="round" />
+
+              <!-- v1 正常节点 -->
+              <g transform="translate(210, 365)"><g id="nodeV1">
+                <circle r="22" fill="var(--stage-bg)" stroke="var(--ok)" stroke-width="6" />
+                <text y="52" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">v1 登录正常</text>
+              </g></g>
+
+              <!-- ★ 存档锚点 -->
+              <g transform="translate(430, 365)"><g id="nodeSave">
+                <circle id="savePulse" r="42" fill="var(--ok-soft)" opacity="0" />
+                <circle r="26" fill="var(--ok)" stroke="var(--stage-bg)" stroke-width="5" />
+                <text y="7" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">★</text>
+                <text y="56" text-anchor="middle" font-size="21" font-weight="900" fill="var(--ok)">★ 安全存档锚点</text>
+              </g></g>
+
+              <!-- 崩溃红点与飞落碎片 -->
+              <g transform="translate(720, 365)"><g id="nodeCrash" opacity="0">
+                <circle r="26" fill="var(--danger)" stroke="var(--stage-bg)" stroke-width="5" />
+                <text y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">✕</text>
+                <rect x="-92" y="-88" width="184" height="44" rx="12" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="2" />
+                <text y="-60" text-anchor="middle" font-size="18" font-weight="900" fill="var(--danger)">AI 魔改 #10 崩了!</text>
+              </g></g>
+
+              <!-- 崩落碎片（确定性轨迹） -->
+              <g id="shards" opacity="0">
+                <rect id="sh1" x="705" y="345" width="18" height="18" rx="4" fill="var(--danger)" />
+                <rect id="sh2" x="730" y="355" width="14" height="14" rx="3" fill="var(--accent)" />
+                <rect id="sh3" x="695" y="370" width="16" height="16" rx="4" fill="var(--danger)" />
+              </g>
+
+              <!-- 读档成功气泡 -->
+              <g transform="translate(575, 488)"><g id="rollbackPill" opacity="0">
+                <rect x="-110" y="-24" width="220" height="46" rx="23" fill="var(--accent)" />
+                <text y="6" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">↺ 1 秒满血读档!</text>
+              </g></g>
+
+              <!-- 平行试验田胶囊 -->
+              <g transform="translate(720, 210)"><g id="branchPill" opacity="0">
+                <rect x="-115" y="-26" width="230" height="52" rx="26" fill="var(--branch)" />
+                <text y="7" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">平行试验田试错</text>
+              </g></g>
+
+              <!-- 合入主线节点 -->
+              <g transform="translate(980, 365)"><g id="nodeMerge" opacity="0">
+                <circle r="26" fill="var(--branch)" stroke="var(--stage-bg)" stroke-width="5" />
+                <text y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">✓</text>
+                <text y="56" text-anchor="middle" font-size="22" font-weight="900" fill="var(--branch)">丝滑合入主线</text>
+              </g></g>
+            </g>
+          </svg>
+
+          <div class="stage-footer">
+            <div id="subBubble" class="sub-bubble">“昨晚让 AI 改一个小 Bug，结果连改十版把项目<mark>彻底改废</mark>…”</div>
+            <div id="mascotBox" class="stage-mascot">
+              <img id="stageMascotImg" src="./apps/studio/brand/assets/ip_candidates/capybara.png" alt="Mascot" />
+              <div>
+                <div id="mascotMood" class="mascot-mood">😱 惊呆了</div>
+                <div id="mascotName" class="mascot-name">卡皮巴拉 · AI 搭子</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 独立设计的原生小红书 3:4 爆款图文套卡 -->
+    <section>
+      <div class="sec-head">
+        <h2>3. 独立原生小红书 3:4 爆款图文套卡 <span class="pill">彻底告别视频截帧</span></h2>
+        <span class="hint">专为小红书信息流设计的 4 张独立排版：高点击封面 + 对比图 + SOP 步骤图 + 收藏清单卡（随上方风格/IP 实时换肤）</span>
+      </div>
+      <div class="xhs-grid">
+        <!-- 卡片 1：高点击封面 -->
+        <div class="xhs-card">
+          <div>
+            <div class="xhs-kicker">AI 编程防翻车指南 // 01</div>
+            <div class="xhs-cover-title">别再背 Git 命令了！用<span>游戏存档法</span>告别改崩</div>
+            <div class="xhs-cover-sub">小白用 AI 写代码，只记这 3 句话就够了</div>
+          </div>
+          <div class="xhs-cover-art">
+            <img class="xhs-mascot-sync" src="./apps/studio/brand/assets/ip_candidates/capybara.png" alt="IP" />
+            <div class="xhs-stamp">亲测省下<br/>3小时返工</div>
+          </div>
+          <div class="xhs-foot"><span>适合所有 AI 编程新手</span><span>左滑看图解 →</span></div>
+        </div>
+
+        <!-- 卡片 2：痛点对比卡 -->
+        <div class="xhs-card">
+          <div>
+            <div class="xhs-kicker">BEFORE VS AFTER // 02</div>
+            <div class="xhs-card-h">为什么你总把项目改废？</div>
+          </div>
+          <div class="vs-box">
+            <div class="vs-bad">
+              ❌ <strong>旧思路（裸奔 + 背命令）</strong><br/>
+              死背 git rebase / cherry-pick 劝退；一顿让 AI 连改 10 版，Ctrl+Z 失效直接崩溃重来。
+            </div>
+            <div class="vs-good">
+              ✅ <strong>新思路（游戏 SL 存档机）</strong><br/>
+              命令行全丢给 AI 敲！你只管用大白话喊：<strong>「先打存档点」</strong>、<strong>「开试验田分支」</strong>。
+            </div>
+          </div>
+          <div class="xhs-foot"><span>零命令行记忆负担</span><span>02 / 04</span></div>
+        </div>
+
+        <!-- 卡片 3：3 步 SOP 流程图 -->
+        <div class="xhs-card">
+          <div>
+            <div class="xhs-kicker">实操三步法 // 03</div>
+            <div class="xhs-card-h">AI 副驾驶防改废 3 步 SOP</div>
+          </div>
+          <div class="step-list">
+            <div class="step-row"><span class="step-num">1</span><div><strong>开改前打存档</strong><br/>告诉 AI：“先帮我打一个安全存档点”</div></div>
+            <div class="step-row"><span class="step-num">2</span><div><strong>大改走平行分支</strong><br/>“切一条实验分支试错，别动主线”</div></div>
+            <div class="step-row"><span class="step-num">3</span><div><strong>跑通再丝滑合入</strong><br/>测试没问题就合并，翻车直接一键删分支</div></div>
+          </div>
+          <div class="xhs-foot"><span>Cursor / Claude Code 通用</span><span>03 / 04</span></div>
+        </div>
+
+        <!-- 卡片 4：收藏尾卡 -->
+        <div class="xhs-card">
+          <div>
+            <div class="xhs-kicker">直接抄作业 // 04</div>
+            <div class="xhs-card-h">下次开改前，复制这句给 AI</div>
+          </div>
+          <div class="step-list">
+            <div class="vs-good" style="line-height: 1.65;">
+              “在修改代码前，请先为当前可运行状态创建一个 Git 安全存档点；如果是大改动，请新开一条实验分支，等我验收通过后再合并回主线。”
+            </div>
+            <div class="step-row"><span class="step-num">★</span><div>觉得有用先<strong>点赞 + 收藏</strong>，评论区扣<strong>【存档】</strong>领完整防翻车规则文件！</div></div>
+          </div>
+          <div class="xhs-foot"><span>#AI编程 #VibeCoding</span><span>04 / 04</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 今日多源真实信源雷达展示（含卡兹克 AIHOT 开放接口） -->
+    <section>
+      <div class="sec-head">
+        <h2>4. 今日真实信源雷达池 <span class="pill">已直连卡兹克 AIHOT OpenAPI + GitHub + PH + Lobste.rs + HN</span></h2>
+        <span class="hint">实时抓取 59 条候选去重评分后的 Top 5（数据来自 .agent-tmp/daily_brief.json）</span>
+      </div>
+      <div id="radarGrid" class="radar-grid"></div>
+    </section>
+  </div>
+
+  <script src="./apps/studio/node_modules/gsap/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. 风格切换
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.body.setAttribute("data-theme", btn.dataset.setTheme);
+          document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      // 2. 萌宠 IP 切换（同步更新视频舞台与小红书封面）
+      const IP_META = {
+        capybara: { src: "./apps/studio/brand/assets/ip_candidates/capybara.png", name: "卡皮巴拉 · AI 搭子" },
+        shiba: { src: "./apps/studio/brand/assets/ip_candidates/shiba.png", name: "阿柴 · 暖萌搭子" },
+        orange_cat: { src: "./apps/studio/brand/assets/ip_candidates/orange_cat.png", name: "胖橘 · 机灵搭子" },
+      };
+      document.querySelectorAll("[data-set-ip]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const info = IP_META[card.dataset.setIp];
+          if (!info) return;
+          document.querySelectorAll("[data-set-ip]").forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          document.getElementById("stageMascotImg").src = info.src;
+          document.getElementById("mascotName").textContent = info.name;
+          document.querySelectorAll(".xhs-mascot-sync").forEach((img) => { img.src = info.src; });
+        });
+      });
+
+      // 3. 真正的一镜到底 GSAP 物理时间线
+      const beatTag = document.getElementById("beatTag");
+      const subBubble = document.getElementById("subBubble");
+      const mascotMood = document.getElementById("mascotMood");
+      const mascotBox = document.getElementById("mascotBox");
+      const scrubber = document.getElementById("scrubber");
+      const timeReadout = document.getElementById("timeReadout");
+      const playBtn = document.getElementById("playBtn");
+
+      function syncStoryUI(t) {
+        scrubber.value = t.toFixed(2);
+        timeReadout.textContent = `${t.toFixed(1)}s / 12.0s`;
+        // 确定性呼吸弹跳
+        const bounce = Math.abs(Math.sin(t * 5.2)) * 5;
+        mascotBox.style.transform = `translate3d(0, ${-bounce.toFixed(1)}px, 0)`;
+
+        if (t < 3.0) {
+          beatTag.textContent = "BEAT 01 · AI 裸奔连改 10 版崩溃现场";
+          subBubble.innerHTML = '“昨晚让 AI 改一个小 Bug，结果连改十版把项目<mark>彻底改废</mark>！”';
+          mascotMood.textContent = "😱 崩溃惊呆";
+        } else if (t < 6.0) {
+          beatTag.textContent = "BEAT 02 · 开改前锁死安全存档锚点";
+          subBubble.innerHTML = '“开改前一句大白话<mark>打存档点</mark>，改炸也能 1 秒满血读档！”';
+          mascotMood.textContent = "✨ 瞬间稳了";
+        } else if (t < 9.5) {
+          beatTag.textContent = "BEAT 03 · 平行宇宙试验田大胆试错";
+          subBubble.innerHTML = '“大重构拉一条<mark>平行试验田分支</mark>，主线稳如泰山零污染！”';
+          mascotMood.textContent = "💡 思路打开";
+        } else {
+          beatTag.textContent = "BEAT 04 · 试错成功一键无损合入主线";
+          subBubble.innerHTML = '“成了就<mark>丝滑合入主线</mark>，崩了一秒销毁——全程零命令行！”';
+          mascotMood.textContent = "🎉 犀利收尾";
+        }
+      }
+
+      const tl = gsap.timeline({
+        repeat: -1,
+        onUpdate: () => syncStoryUI(tl.time()),
+      });
+
+      // Beat 1 (0 - 3s): 主线生长 -> 崩溃红线 + 震动 + 碎片飞落
+      tl.fromTo("#mainLineOk", { strokeDashoffset: 900 }, { strokeDashoffset: 620, duration: 0.9, ease: "power2.out" }, 0.1);
+      tl.fromTo("#nodeV1", { scale: 0, transformOrigin: "center center" }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, 0.15);
+      tl.fromTo("#crashLine", { strokeDashoffset: 290 }, { strokeDashoffset: 0, duration: 0.7, ease: "power3.in" }, 1.0);
+      tl.fromTo("#nodeCrash", { opacity: 0, scale: 0.3, transformOrigin: "center center" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.55);
+      tl.to("#cameraRig", { x: -8, duration: 0.06, repeat: 5, yoyo: true }, 1.65);
+      tl.set("#shards", { opacity: 1 }, 1.65);
+      tl.to("#sh1", { x: -45, y: 85, rotation: -60, opacity: 0, duration: 0.85, ease: "power2.in" }, 1.7);
+      tl.to("#sh2", { x: 52, y: 95, rotation: 85, opacity: 0, duration: 0.85, ease: "power2.in" }, 1.72);
+      tl.to("#sh3", { x: -18, y: 105, rotation: 40, opacity: 0, duration: 0.85, ease: "power2.in" }, 1.74);
+
+      // Beat 2 (3 - 6s): 锁定绿色安全存档锚点 + 金色弧线一秒满血读档
+      tl.fromTo("#nodeSave", { scale: 0.2, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.65, ease: "elastic.out(1, 0.55)" }, 3.1);
+      tl.fromTo("#savePulse", { scale: 0.6, opacity: 0.9, transformOrigin: "center center" }, { scale: 1.7, opacity: 0, duration: 0.9, ease: "power2.out" }, 3.25);
+      tl.fromTo("#rollbackCurve", { strokeDashoffset: 380 }, { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, 4.0);
+      tl.fromTo("#rollbackPill", { opacity: 0, y: 16, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 4.5);
+      tl.to("#nodeCrash, #crashLine", { opacity: 0.14, duration: 0.45 }, 4.7);
+      tl.to("#rollbackCurve, #rollbackPill", { opacity: 0, duration: 0.35 }, 5.65);
+
+      // Beat 3 (6 - 9.5s): 平行宇宙试验田丝滑分叉
+      tl.to("#mainLineOk", { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 6.1);
+      tl.fromTo("#branchCurve", { strokeDashoffset: 780 }, { strokeDashoffset: 230, duration: 1.3, ease: "power3.inOut" }, 6.4);
+      tl.fromTo("#branchPill", { opacity: 0, scale: 0.5, y: 12, transformOrigin: "center center" }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.7)" }, 7.2);
+
+      // Beat 4 (9.5 - 12s): 无损合入主线
+      tl.to("#branchCurve", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 9.5);
+      tl.fromTo("#nodeMerge", { opacity: 0, scale: 0.2, transformOrigin: "center center" }, { opacity: 1, scale: 1.08, duration: 0.6, ease: "elastic.out(1, 0.6)" }, 10.2);
+      tl.set("#cameraRig", { x: 0 }, 12.0);
+
+      playBtn.addEventListener("click", () => {
+        if (tl.paused()) { tl.play(); playBtn.textContent = "❚❚"; }
+        else { tl.pause(); playBtn.textContent = "▶"; }
+      });
+      scrubber.addEventListener("input", () => {
+        tl.pause();
+        playBtn.textContent = "▶";
+        tl.time(parseFloat(scrubber.value));
+      });
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tl.time(parseFloat(btn.dataset.jump));
+          tl.play();
+          playBtn.textContent = "❚❚";
+        });
+      });
+
+      // 4. 渲染今日真实抓取的 Top 5 信源数据（卡兹克 AIHOT OpenAPI + GitHub 爆款）
+      const RADAR_TOP5 = [
+        {
+          source: "aihot",
+          author: "AIHOT / Anthropic Newsroom",
+          track: "C",
+          score: "8.83分 · WINDOW_GOLD",
+          title: "Anthropic 宣布扩大 Claude 在 AI 研究上的防护限制",
+          url: "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          summary: "Anthropic 联创亲述两道防线的原理与代价：从下一个 Opus 模型开始屏蔽预训练/架构研究并回退到较早模型，同时解释内部模型为何不受限。"
+        },
+        {
+          source: "aihot",
+          author: "AIHOT / Google Blog AI",
+          track: "B",
+          score: "8.59分 · WINDOW_GOLD",
+          title: "Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本",
+          url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          summary: "面向高负载并行子智能体，默认思考档匹配最高智能分同时输出 token 减少 40% 以上，xhigh 档编码回合最快快 2 倍。"
+        },
+        {
+          source: "aihot",
+          author: "AIHOT / X (@arena)",
+          track: "C",
+          score: "8.39分 · WINDOW_GOLD",
+          title: "GPT-6.3 Astra (Medium) 上架 Arena，限时开放 Direct Mode 测试",
+          url: "https://x.com/arena/status/2134006040937337336",
+          summary: "Arena 宣布用户可在 Direct Mode 限时测试 OpenAI 新模型 GPT-6.3 Astra (Medium)，适合抢先做中文实测对比视频。"
+        },
+        {
+          source: "github",
+          author: "GitHub / DietrichGebert",
+          track: "C",
+          score: "10.54分 · WINDOW_GOLD",
+          title: "[GitHub 216k★] ponytail：让 AI 像最懒的资深工程师一样写最少的代码",
+          url: "https://github.com/DietrichGebert/ponytail",
+          summary: "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."
+        },
+        {
+          source: "github",
+          author: "GitHub / Significant-Gravitas",
+          track: "C",
+          score: "9.92分 · WINDOW_GOLD",
+          title: "[GitHub 188k★] AutoGPT：一键搭建研究/内容/运营多智能体团队",
+          url: "https://github.com/Significant-Gravitas/AutoGPT",
+          summary: "AutoGPT gives you a team of AI experts for research, content, sales, and operations with self-host support."
+        }
+      ];
+
+      const radarGrid = document.getElementById("radarGrid");
+      for (const item of RADAR_TOP5) {
+        const el = document.createElement("div");
+        el.className = "radar-card";
+        el.innerHTML = `
+          <div class="radar-top">
+            <span class="src-tag ${item.source === 'aihot' ? 'aihot' : ''}">${item.source === 'aihot' ? '🔥 卡兹克 AIHOT' : '★ GitHub 信息差'} · 赛道 ${item.track}</span>
+            <span class="score-tag">${item.score}</span>
+          </div>
+          <div class="radar-title"><a href="${item.url}" target="_blank" rel="noopener">${item.title}</a></div>
+          <div class="radar-sum">${item.summary}</div>
+          <div class="radar-meta">${item.author}</div>
+        `;
+        radarGrid.appendChild(el);
+      }
+    })();
+  </script>
+</body>
+</html>
