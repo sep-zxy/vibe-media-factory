@@ -2,6 +2,8 @@
 python = "3.12"
 uv = "latest"
 vhs = "latest"
+node = "lts"
+pnpm = "10.33.0"
 
 [tasks."clean"]
 description = "清理仓库 .agent-tmp/ 临时产物"
@@ -23,7 +25,7 @@ dir = "apps/audio-align"
 run = "uv run audio-align align"
 
 [tasks."ip:gen"]
-description = "调用本机 raw-pictures.ps1 生成 2D 极客 IP 6 张差分透明底 PNG"
+description = "调用本机 raw-pictures.ps1 生成 水豚 IP 6 张差分透明底 PNG"
 dir = "apps/studio"
 run = "pnpm run ip:gen"
 
@@ -57,18 +59,37 @@ description = "运行 SQLite 三轨赛马数据分析并输出周报"
 dir = "apps/distributor"
 run = "uv run distributor analytics report"
 
-[tasks."test"]
-description = "运行所有子应用单元测试"
-run = """
-uv run --project apps/radar pytest -p no:cacheprovider --basetemp=.agent-tmp/pytest_radar apps/radar/tests
-uv run --project apps/audio-align pytest -p no:cacheprovider --basetemp=.agent-tmp/pytest_audio apps/audio-align/tests
-uv run --project apps/distributor pytest -p no:cacheprovider --basetemp=.agent-tmp/pytest_dist apps/distributor/tests
-pnpm --dir apps/studio run typecheck
-"""
+[tasks.dev]
+description = "按锁文件准备三个 Python 环境和 Studio 依赖"
+run = [
+  "uv sync --locked --project apps/radar",
+  "uv sync --locked --project apps/audio-align",
+  "uv sync --locked --project apps/distributor",
+  "pnpm --dir apps/studio install --frozen-lockfile",
+]
 
-[tasks."check"]
-description = "综合门禁：检查临时目录清洁度 + 全量测试与类型检查"
-run = """
-powershell -NoProfile -Command "$items = @(Get-ChildItem '.agent-tmp' -Force -ErrorAction SilentlyContinue); if ($items.Count -gt 0) { Write-Error ('.agent-tmp is not empty: ' + ($items.Name -join ', ')); exit 1 }"
-mise run test
-"""
+[tasks.check-tmp]
+description = "检查临时目录，不删除任何已有文件"
+run = "python -B scripts/verify.py check-tmp"
+
+[tasks.lint]
+description = "校验 Schema、各期分镜和脚本语法"
+run = "uv run --locked --project apps/radar python -B scripts/verify.py lint"
+
+[tasks.test]
+description = "各模块 pytest 和 Studio 类型检查"
+run = ["python -B scripts/verify.py test", "pnpm --dir apps/studio run typecheck"]
+
+[tasks.build]
+description = "构建三个 wheel 并编译 Studio，隔离验证产物"
+run = "python -B scripts/verify.py build"
+
+[tasks.check]
+description = "顺序检查临时目录、契约、测试与构建，最后确认无残留"
+run = [
+  { task = "check-tmp" },
+  { task = "lint" },
+  { task = "test" },
+  { task = "build" },
+  "python -B scripts/verify.py check-tmp",
+]
