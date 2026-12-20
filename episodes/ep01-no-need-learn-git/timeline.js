@@ -15,8 +15,17 @@
   if (voiceTrack) voiceTrack.setAttribute("data-duration", totalDur.toFixed(3));
   if (window.location.search.includes("aspect=")) window.VibeBrand.resolveAspect();
 
+  // 竖版导出仍按原声时间裁切，只有画面进度按入选的四段计算。
+  const vertical = root.dataset.aspect === "9x16";
+  const clipEnd = alignment.douyin_clip_range_sec[1];
+  const displayAlignment = vertical ? {
+    ...alignment,
+    duration_sec: clipEnd,
+    beats: alignment.beats.filter(b => storyboard.douyin_clip_beats.includes(b.beat_id)),
+  } : alignment;
+
   const avatarCtrl = window.VibeBrand.createIpAvatarController({
-    alignment,
+    alignment: displayAlignment,
     storyboard,
     avatarFrameEl: document.getElementById("ip-avatar-frame"),
     emotionTagEl: document.getElementById("ip-emotion-tag"),
@@ -42,7 +51,7 @@
     { start: b1.start, end: b1.end, main: "AI 裸奔连改 10 版：灾难现场", sub: "没有存档点 · 一次小 Bug 修复演变成全盘崩溃" },
     { start: b2.start, end: b2.end, main: "AI 时代，你根本不用“学” Git", sub: "忘掉死背黑框命令 · 把它当成游戏 SL 存档机" },
     { start: b3.start, end: b3.end, main: "招式一：开改前锁定绿色安全存档点", sub: "一句大白话打存档 · 哪怕改炸也能 1 秒满血读档" },
-    { start: b4.start, end: b4.end, main: "招式二：平行宇宙试验田（Branch）", sub: "主线永远零污染 · 实验跑通丝滑合入 · 翻车一键销毁" },
+    { start: b4.start, end: b4.end, main: "招式二：平行宇宙试验田（Branch）", sub: vertical ? "跑通就合入主线，实验失败就删分支，原版还在" : "主线永远零污染 · 实验跑通丝滑合入 · 翻车一键销毁" },
     { start: b5.start, end: b5.end, main: "你做决策，AI 当你的 Git 副驾驶", sub: "记住这 3 条铁律，从此彻底告别代码改崩" },
     { start: b6.start, end: totalDur + 1, main: "三句话收尾：防改废终极心法", sub: "不背命令 · 只打存档 · 善用分支（建议点赞收藏）" },
   ];
@@ -66,11 +75,19 @@
     vhsVideo.setAttribute("data-duration", Math.max(2.0, vhsEnd - vhsStart).toFixed(3));
   }
 
+  const lastFrame = Math.ceil(clipEnd * alignment.fps) - 1;
   const tl = gsap.timeline({ paused: true });
   tl.eventCallback("onUpdate", function () {
     const t = tl.time();
-    avatarCtrl.update(t);
-    updateHeading(t);
+    // 末帧位于裁切点前一帧。横版段间留白沿用第四段末句，避免跳到总结。
+    let displayTime = t;
+    if (vertical && Math.round(t * alignment.fps) >= lastFrame) {
+      displayTime = clipEnd;
+    } else if (t > b4.end && t < b5.start) {
+      displayTime = b4.end;
+    }
+    avatarCtrl.update(displayTime);
+    updateHeading(displayTime);
   });
   tl.set("#root", { opacity: 1 }, totalDur);
 
@@ -137,22 +154,23 @@
   tl.fromTo("#merge-ripple", { scale: 0.6, opacity: 0.9, transformOrigin: "center center" }, { scale: 1.8, opacity: 0, duration: 0.9, ease: "power2.out" }, mergeT + 0.65);
   tl.fromTo("#drop-pill", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, mergeT + 1.1);
 
-  // Beat 04 -> Beat 05
-  tl.to("#timeline-layer", { opacity: 0, duration: 0.3 }, b5.start - 0.25);
+  // 竖版停在分支图，横版在“改动前存档”时与首张卡交叉淡化。
+  if (!vertical) {
+    // ==================== BEAT 05: 三张手账便利贴铁律卡 ====================
+    const r1T = (b5.cue_points && b5.cue_points.rule_one) || (b5.start + 0.4);
+    const r2T = (b5.cue_points && b5.cue_points.rule_two) || (b5.start + 1.5);
+    const r3T = (b5.cue_points && b5.cue_points.rule_three) || (b5.start + 2.6);
+    tl.to("#timeline-layer", { opacity: 0, duration: 0.3 }, r1T);
+    tl.set("#rules-layer", { opacity: 1 }, b5.start);
+    tl.fromTo("#rule-1", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, r1T);
+    tl.fromTo("#rule-2", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, r2T);
+    tl.fromTo("#rule-3", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, r3T);
+    tl.to("#rules-layer", { opacity: 0, duration: 0.3 }, b6.start - 0.25);
 
-  // ==================== BEAT 05: 三张手账便利贴铁律卡 ====================
-  const r1T = (b5.cue_points && b5.cue_points.rule_one) || (b5.start + 0.4);
-  const r2T = (b5.cue_points && b5.cue_points.rule_two) || (b5.start + 1.5);
-  const r3T = (b5.cue_points && b5.cue_points.rule_three) || (b5.start + 2.6);
-  tl.set("#rules-layer", { opacity: 1 }, b5.start);
-  tl.fromTo("#rule-1", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, r1T);
-  tl.fromTo("#rule-2", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, r2T);
-  tl.fromTo("#rule-3", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, r3T);
-  tl.to("#rules-layer", { opacity: 0, duration: 0.3 }, b6.start - 0.25);
-
-  // ==================== BEAT 06: 终极手账收藏总结卡 ====================
-  tl.fromTo("#summary-layer", { opacity: 0, scale: 0.95, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" }, b6.start);
-  tl.fromTo("#sum-1, #sum-2, #sum-3", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.55, ease: "power3.out" }, b6.start + 0.35);
+    // ==================== BEAT 06: 终极手账收藏总结卡 ====================
+    tl.fromTo("#summary-layer", { opacity: 0, scale: 0.95, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" }, b6.start);
+    tl.fromTo("#sum-1, #sum-2, #sum-3", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.55, ease: "power3.out" }, b6.start + 0.35);
+  }
 
   avatarCtrl.update(0);
   updateHeading(0);
